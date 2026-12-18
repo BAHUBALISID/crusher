@@ -1,0 +1,11 @@
+{
+  "name": "sid-crusher",
+  "version": "1.0.1",
+  "main": "sidecar.js",
+  "type": "commonjs",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.7",
+    "ws": "^8.18.0",
+    "pino": "^9.4.0"
+  }
+}
