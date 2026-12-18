@@ -1,4 +1,5 @@
 """Entrypoint — wires handlers to python-telegram-bot Application."""
+import asyncio
 from telegram.ext import (
     ApplicationBuilder, CommandHandler, CallbackQueryHandler,
 )
@@ -12,6 +13,13 @@ from handlers import (
 
 
 def main():
+    # Python 3.14: run_polling() calls asyncio.get_event_loop() internally.
+    # Ensure a loop exists before it does.
+    try:
+        asyncio.get_event_loop()
+    except RuntimeError:
+        asyncio.set_event_loop(asyncio.new_event_loop())
+
     app = ApplicationBuilder().token(TG_BOT_TOKEN).concurrent_updates(True).build()
 
     app.add_handler(CommandHandler("start", cmd_start))
